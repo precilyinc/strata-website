@@ -1,0 +1,695 @@
+/* =====================================================
+   STRATA — Core Design System
+   ===================================================== */
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #050505;
+  --bg-card: rgba(10, 10, 10, 0.75);
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-color-glow: rgba(0, 210, 255, 0.2);
+
+  --color-green: #0df25f;
+  --color-green-dark: #07b844;
+  --color-green-glow: rgba(13, 242, 95, 0.18);
+
+  --color-blue: #0077ff;
+  --color-blue-dark: #0055cc;
+  --color-blue-glow: rgba(0, 119, 255, 0.18);
+
+  --color-cyan: #00d4ff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #4b5563;
+
+  --font-display: 'Syne', sans-serif;
+  --font-subheader: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-elastic: all 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* =====================================================
+   GLOBAL RESET & BASE
+   ===================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* =====================================================
+   TYPOGRAPHY UTILITIES
+   ===================================================== */
+.wide-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+.section-num-tag {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-subheader);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.22em;
+  margin-bottom: 2.25rem;
+  text-transform: uppercase;
+}
+
+.section-num-line {
+  width: 36px;
+  height: 1px;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* Gradient text helpers */
+.gradient-text-blue {
+  background: linear-gradient(135deg, #ffffff 30%, var(--color-cyan) 75%, var(--color-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #ffffff 30%, var(--color-green) 80%, #7fffd4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =====================================================
+   GLOW ELEMENTS
+   ===================================================== */
+.glow-spot {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(160px);
+  z-index: 0;
+}
+
+.glow-blue {
+  background: radial-gradient(circle, rgba(0, 119, 255, 0.9) 0%, transparent 65%);
+}
+
+.glow-green {
+  background: radial-gradient(circle, rgba(13, 242, 95, 0.85) 0%, transparent 65%);
+}
+
+.glow-cyan {
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.8) 0%, transparent 65%);
+}
+
+/* =====================================================
+   GLASS CARDS
+   ===================================================== */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.85rem;
+  font-family: var(--font-subheader);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--color-green);
+  color: #000;
+  box-shadow: 0 0 0 rgba(13, 242, 95, 0);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #3ffb7f;
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(13, 242, 95, 0.45), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   ANIMATIONS & KEYFRAMES
+   ===================================================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(13, 242, 95, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(13, 242, 95, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 242, 95, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* =====================================================
+   STACKED DECK CARDS (Section 01 — The Problem)
+   ===================================================== */
+.stacked-deck-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 60px;
+}
+
+.deck-card-stacked {
+  position: absolute;
+  width: 92%;
+  max-width: 460px;
+  min-height: 270px;
+  border-radius: 22px;
+  padding: 2.5rem 2.25rem;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.55s ease, background 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.square-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.deck-card-stacked.active {
+  background: var(--color-green);
+  color: #000;
+  z-index: 10;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  box-shadow: 0 20px 50px rgba(13, 242, 95, 0.3), 0 0 0 1px rgba(13, 242, 95, 0.3);
+}
+
+.deck-card-stacked.active .square-icon-box {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.deck-card-stacked.active .deck-card-title {
+  color: #001a07;
+}
+
+.deck-card-stacked.active .deck-card-desc {
+  color: rgba(0, 20, 5, 0.8);
+}
+
+.deck-card-stacked.active .deck-card-line {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.deck-card-stacked.active .deck-card-footer {
+  color: #001a07;
+}
+
+.deck-card-stacked.behind-1 {
+  background: #03290f;
+  border: 1px solid rgba(13, 242, 95, 0.12);
+  color: rgba(255, 255, 255, 0.3);
+  z-index: 5;
+  transform: translateY(-30px) scale(0.94);
+  opacity: 0.8;
+}
+
+.deck-card-stacked.behind-1 .deck-card-title {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.deck-card-stacked.behind-2 {
+  background: #01160a;
+  border: 1px solid rgba(13, 242, 95, 0.05);
+  color: rgba(255, 255, 255, 0.15);
+  z-index: 3;
+  transform: translateY(-58px) scale(0.88);
+  opacity: 0.5;
+}
+
+.deck-card-stacked.behind-2 .deck-card-title {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.deck-card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-subheader);
+  letter-spacing: 0.02em;
+}
+
+.deck-card-desc {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.deck-card-line {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  margin-bottom: 0.9rem;
+}
+
+.deck-card-footer {
+  font-family: var(--font-subheader);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.03em;
+}
+
+.deck-pagination-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 2.5rem;
+}
+
+.deck-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.deck-dot.active {
+  background: var(--color-green);
+  width: 26px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(13, 242, 95, 0.5);
+}
+
+/* =====================================================
+   WHY STRATA ACCORDION (Section 03)
+   ===================================================== */
+.why-strata-grid {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  height: 440px;
+}
+
+.why-large-card {
+  flex: 3.2;
+  height: 100%;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 20px;
+  transition: var(--transition-smooth);
+}
+
+.why-large-card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.why-large-card .num-label {
+  font-family: var(--font-subheader);
+  font-size: 1.15rem;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.why-large-card .saas-badge {
+  font-family: var(--font-subheader);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+}
+
+.why-large-card .overlapping-circles-icon {
+  width: 90px;
+  height: 90px;
+  position: relative;
+  margin: 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.why-large-card .circle-item {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.why-large-card .circle-item.c1 {
+  width: 72px;
+  height: 72px;
+  top: 50%;
+  left: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.why-large-card .circle-item.c2 {
+  width: 50px;
+  height: 50px;
+  top: 62%;
+  left: 40%;
+  border: 2.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.why-large-card .circle-item.c3 {
+  width: 30px;
+  height: 30px;
+  top: 74%;
+  left: 28%;
+  border: 2.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.why-large-card .card-content {
+  margin-top: auto;
+}
+
+.why-large-card .card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.why-large-card .card-desc {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 1rem;
+  max-width: 600px;
+}
+
+.why-large-card .card-subtext {
+  font-family: var(--font-subheader);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.85rem;
+}
+
+/* Color variants */
+.why-large-card.color-blue {
+  background: linear-gradient(145deg, #0055cc 0%, #0033aa 100%);
+  border: 1px solid rgba(0, 119, 255, 0.4);
+  color: #fff;
+  box-shadow: 0 30px 60px -15px rgba(0, 80, 200, 0.5);
+}
+
+.why-large-card.color-green {
+  background: linear-gradient(145deg, #00a83a 0%, #007a28 100%);
+  border: 1px solid rgba(13, 242, 95, 0.35);
+  color: #fff;
+  box-shadow: 0 30px 60px -15px rgba(0, 168, 58, 0.5);
+}
+
+/* Collapsed vertical bar */
+.why-vertical-bar {
+  flex: 0.42;
+  height: 100%;
+  background: rgba(8, 14, 26, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 0.75rem;
+  transition: var(--transition-smooth);
+  overflow: hidden;
+  position: relative;
+}
+
+.why-vertical-bar:hover {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.why-vertical-bar .num-label {
+  font-family: var(--font-subheader);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+}
+
+.why-vertical-bar .vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-subheader);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: auto 0;
+  transition: var(--transition-smooth);
+  color: var(--text-muted);
+}
+
+.why-vertical-bar:hover .vertical-text {
+  color: var(--text-secondary);
+}
+
+.why-vertical-bar .vertical-indicator-line {
+  width: 1px;
+  height: 36px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+/* =====================================================
+   PRICING TABLE (Section 05)
+   ===================================================== */
+.pricing-table-container {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.pricing-table-container th,
+.pricing-table-container td {
+  padding: 1.15rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.pricing-table-container th {
+  font-family: var(--font-subheader);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pricing-table-container td:first-child {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.85rem;
+  width: 32%;
+}
+
+.pricing-table-container td:not(:first-child),
+.pricing-table-container th:not(:first-child) {
+  text-align: right;
+  width: 22%;
+}
+
+.pricing-table-container tr:hover td {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.pricing-table-container tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+   ===================================================== */
+@media (max-width: 900px) {
+  .why-strata-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .why-large-card {
+    padding: 2.5rem 2rem;
+  }
+
+  .why-vertical-bar {
+    flex-direction: row;
+    padding: 1.15rem 2rem;
+    height: auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .why-vertical-bar .vertical-text {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin: 0;
+    letter-spacing: 0.1em;
+  }
+
+  .why-vertical-bar .vertical-indicator-line {
+    width: 36px;
+    height: 1px;
+  }
+}
