@@ -28,7 +28,7 @@ export default function TargetAudience() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveAudienceIdx((prev) => (prev + 1) % audiences.length);
-    }, 5000);
+    }, 2000);
     return () => clearInterval(timer);
   }, []);
 
@@ -41,13 +41,13 @@ export default function TargetAudience() {
 
         {/* Built For Banner */}
         <div className="built-for-row">
-           <h2 className="built-for-title">
-             <span className="built-for-prefix">BUILT FOR</span>
-             <span className="built-for-separator">|</span>
-             <span className="built-for-accent" style={{ color: accentColor }}>
-               {audiences[activeAudienceIdx].name}
-             </span>
-           </h2>
+          <h2 className="built-for-title">
+            <span className="built-for-prefix">BUILT FOR</span>
+            <span className="built-for-separator">|</span>
+            <span className="built-for-accent" style={{ color: accentColor }}>
+              {audiences[activeAudienceIdx].name}
+            </span>
+          </h2>
         </div>
 
         {/* Pricing Layout */}

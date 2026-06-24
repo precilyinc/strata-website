@@ -147,8 +147,8 @@ export default function Hero() {
         }
 
         .dashboard-image {
-          width: 75%;
-          height: 75%;
+          width: 100%;
+          height: auto;
           display: block;
           border-radius: 12px;
           box-shadow: 
