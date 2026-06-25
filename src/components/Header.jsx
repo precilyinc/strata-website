@@ -17,7 +17,6 @@ export default function Header() {
     { href: '#latency', label: 'THE PROBLEM' },
     { href: '#capabilities', label: 'CAPABILITIES' },
     { href: '#scale', label: 'WHY STRATA' },
-    { href: '#pricing', label: 'PRICING' },
   ];
 
   return (

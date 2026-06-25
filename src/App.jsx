@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import WhatIsStrata from './components/WhatIsStrata';
 import LatencySection from './components/LatencySection';
 import Capabilities from './components/Capabilities';
 import ScaleSection from './components/ScaleSection';
@@ -13,6 +14,7 @@ function App() {
       <Header />
       <main>
         <Hero />
+        <WhatIsStrata />
         <LatencySection />
         <Capabilities />
         <ScaleSection />

@@ -19,7 +19,6 @@ export default function Footer() {
           <a href="#latency" className="footer-nav-link">THE PROBLEM</a>
           <a href="#capabilities" className="footer-nav-link">CAPABILITIES</a>
           <a href="#scale" className="footer-nav-link">WHY STRATA</a>
-          <a href="#pricing" className="footer-nav-link">PRICING</a>
         </div>
       </div>
 
