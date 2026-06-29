@@ -69,7 +69,13 @@ export default function ScaleSection() {
             <div className="card-content">
               <h3 className="card-title">{active.title}</h3>
               <p className="card-desc">{active.desc}</p>
-              <div className="card-subtext">{active.subtext}</div>
+              <div className="card-subtext">
+                {active.subtext.split('·').map((item, idx) => (
+                  <span key={idx} className="subtext-item">
+                    {item.trim()}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -116,6 +122,25 @@ export default function ScaleSection() {
           display: block;
         }
 
+        .card-subtext {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem 1rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          padding-top: 0.85rem;
+        }
+
+        .subtext-item {
+          display: inline-flex;
+          align-items: center;
+        }
+
+        .subtext-item:not(:last-child)::after {
+          content: '·';
+          margin-left: 1rem;
+          opacity: 0.5;
+        }
+
         .why-vertical-bar {
           border: 1px solid var(--bar-color) !important;
           transition: var(--transition-smooth);
@@ -135,6 +160,18 @@ export default function ScaleSection() {
           background: var(--bar-color);
           opacity: 0.3;
           margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+          .card-subtext {
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: flex-start;
+          }
+          
+          .subtext-item::after {
+            display: none !important;
+          }
         }
       `}</style>
     </section>

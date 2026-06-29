@@ -6,12 +6,10 @@ const cards = [
     id: 0,
     title: "YOU'RE ALWAYS LATE TO THE TRADE",
     desc: "By the time you spot an F&O setup, read the chart, and place the order, the premium has moved. Market makers don't wait. Your reaction time is the leak.",
+    metricsType: "comparison",
     metrics: [
-      { text: '200ms', isBold: true },
-      { text: 'Human Reaction Time', isBold: false },
-      { text: 'Vs', isBold: false, isMuted: true },
-      { text: '3.8ms', isBold: true },
-      { text: 'Strata', isBold: false }
+      { value: '200ms', label: 'Human Reaction Time' },
+      { value: '3.8ms', label: 'Strata' }
     ],
     Icon: Hourglass
   },
@@ -19,9 +17,9 @@ const cards = [
     id: 1,
     title: 'EMOTION IS NOT A STRATEGY',
     desc: 'Panic stops, revenge trades, FOMO entries — retail traders lose 70% of their capital in F&O not because of bad analysis, but because of bad psychology.',
+    metricsType: "stat",
     metrics: [
-      { text: '71%', isBold: true },
-      { text: 'of NSE retail F&O traders book net losses annually', isBold: false }
+      { value: '71%', label: 'of NSE retail F&O traders book net losses annually' }
     ],
     Icon: Lightbulb
   },
@@ -29,9 +27,9 @@ const cards = [
     id: 2,
     title: 'YOUR DATA IS SCATTERED AND STALE',
     desc: "Three broker apps. A spreadsheet. A WhatsApp message from your advisor. You are making capital allocation decisions on incomplete, fragmented, hours-old data. That is not a process — it's a guess.",
+    metricsType: "stat",
     metrics: [
-      { text: '5+', isBold: true },
-      { text: 'tools the average active trader uses just to understand where they stand', isBold: false }
+      { value: '5+', label: 'tools the average active trader uses just to understand where they stand' }
     ],
     Icon: BarChart3
   }
@@ -119,15 +117,24 @@ export default function LatencySection() {
                       <div className="deck-card-line" />
 
                       <div className="deck-card-footer">
-                        {card.metrics.map((metric, metricIndex) => (
-                          <span
-                            key={metricIndex}
-                            className={`metric-item ${metric.isBold ? 'bold' : ''} ${metric.isMuted ? 'muted' : ''
-                              }`}
-                          >
-                            {metric.text}
-                          </span>
-                        ))}
+                        {card.metricsType === 'comparison' ? (
+                          <div className="comparison-metrics">
+                            <div className="metric-group">
+                              <span className="metric-value">{card.metrics[0].value}</span>
+                              <span className="metric-label">{card.metrics[0].label}</span>
+                            </div>
+                            <span className="metric-vs">vs</span>
+                            <div className="metric-group">
+                              <span className="metric-value highlight">{card.metrics[1].value}</span>
+                              <span className="metric-label">{card.metrics[1].label}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="stat-metric">
+                            <span className="metric-value">{card.metrics[0].value}</span>
+                            <span className="metric-label">{card.metrics[0].label}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -162,10 +169,8 @@ export default function LatencySection() {
             </div>
 
             <h2 className="latency-headline">
-              Manual trading is
-              <br />
-              how you lose.
-              <br />
+              Manual trading is <br className="desktop-br" />
+              how you lose. <br className="desktop-br" />
               <span>At scale.</span>
             </h2>
 
@@ -301,25 +306,65 @@ export default function LatencySection() {
           margin-bottom: 1rem;
         }
 
-        .deck-card-footer {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 0.45rem;
-          font-family: var(--font-subheader);
-          font-size: 0.72rem;
-          color: rgba(255, 255, 255, 0.9);
-          letter-spacing: 0.06em;
+        .desktop-br {
+          display: block;
         }
 
-        .metric-item.bold {
+        @media (max-width: 900px) {
+          .desktop-br {
+            display: none;
+          }
+        }
+
+        .deck-card-footer {
+          display: flex;
+          width: 100%;
+          font-family: var(--font-subheader);
+          letter-spacing: 0.05em;
+        }
+
+        .comparison-metrics {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          width: 100%;
+          flex-wrap: wrap;
+        }
+
+        .metric-group {
+          display: flex;
+          align-items: baseline;
+          gap: 0.35rem;
+        }
+
+        .metric-value {
           font-weight: 800;
+          font-size: 1.1rem;
           color: #ffffff;
         }
 
-        .metric-item.muted {
-          opacity: 0.6;
-          margin: 0 0.15rem;
+        .metric-value.highlight {
+          color: var(--color-green);
+        }
+
+        .metric-label {
+          font-size: 0.72rem;
+          color: rgba(255, 255, 255, 0.8);
+          font-weight: 500;
+        }
+
+        .metric-vs {
+          font-size: 0.72rem;
+          color: rgba(255, 255, 255, 0.4);
+          font-weight: 700;
+          text-transform: uppercase;
+        }
+
+        .stat-metric {
+          display: flex;
+          align-items: baseline;
+          gap: 0.6rem;
+          width: 100%;
         }
 
         /* Pagination */
@@ -332,12 +377,23 @@ export default function LatencySection() {
         }
 
         .deck-dot {
+          position: relative;
           width: 9px;
           height: 9px;
           border-radius: 50px;
           background: rgba(255, 255, 255, 0.22);
           cursor: pointer;
           transition: all 300ms ease;
+        }
+
+        /* Increase tap target on mobile */
+        .deck-dot::after {
+          content: '';
+          position: absolute;
+          top: -12px;
+          bottom: -12px;
+          left: -12px;
+          right: -12px;
         }
 
         .deck-dot.active {
@@ -421,10 +477,52 @@ export default function LatencySection() {
 
           .deck-card-desc {
             font-size: 0.7rem;
+            margin-bottom: 1rem;
           }
 
-          .deck-card-footer {
-            font-size: 0.64rem;
+          .comparison-metrics {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+          }
+
+          .metric-vs {
+            font-size: 0.6rem;
+            margin-left: 0.2rem;
+            opacity: 0.6;
+          }
+
+          .metric-group {
+            align-items: center;
+          }
+
+          .metric-value {
+            font-size: 1rem;
+          }
+
+          .metric-label {
+            font-size: 0.65rem;
+          }
+
+          .stat-metric {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.2rem;
+          }
+
+          .stat-metric .metric-value {
+            font-size: 1.6rem;
+            line-height: 1;
+          }
+
+          .stat-metric .metric-label {
+            font-size: 0.68rem;
+            line-height: 1.4;
+          }
+
+          .deck-pagination-dots {
+            gap: 16px;
+            margin-top: 24px;
           }
 
           .latency-headline {

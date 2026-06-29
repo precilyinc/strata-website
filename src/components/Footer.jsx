@@ -83,12 +83,15 @@ export default function Footer() {
         @media (max-width: 900px) {
           .footer-container {
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 2rem;
             text-align: center;
           }
           .footer-nav-links {
-            flex-direction: column;
-            gap: 1rem;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
           }
         }
       `}</style>

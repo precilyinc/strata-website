@@ -23,10 +23,10 @@ export default function Hero() {
 
           {/* Heading */}
           <h1 className="hero-heading">
-            Your<br />
-            investment<br />
-            strategy is<br />
-            <span className="hero-heading-accent">bleeding<br />alpha</span>
+            Your <br className="desktop-br" />
+            investment <br className="desktop-br" />
+            strategy is <br className="desktop-br" />
+            <span className="hero-heading-accent">bleeding <br className="desktop-br" /> alpha</span>
           </h1>
 
           {/* Sub */}
@@ -101,14 +101,16 @@ export default function Hero() {
         /* Heading */
         .hero-heading {
           font-family: var(--font-display);
-          font-size: clamp(3.5rem, 4.5vw, 4.9rem);
+          font-size: clamp(2.4rem, 6vw, 4.9rem);
           font-weight: 800;
           line-height: 0.92;
           letter-spacing: -0.03em;
           color: #fff;
           margin-bottom: 2rem;
+          max-width: 100%;
         }
         .hero-heading-accent {
+          display: inline;
           background: linear-gradient(135deg, #00d4ff 0%, #009ce4 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -165,6 +167,16 @@ export default function Hero() {
             0 0 80px rgba(0, 119, 255, 0.12);
         }
 
+        .desktop-br {
+          display: block;
+        }
+
+        @media (max-width: 900px) {
+          .desktop-br {
+            display: none;
+          }
+        }
+
         /* Responsive */
         @media (max-width: 1100px) {
           .hero-container {
@@ -179,7 +191,28 @@ export default function Hero() {
           .hero-text {
             text-align: center;
           }
-          .hero-pill { margin-left: auto; margin-right: auto; }
+          .hero-pill {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            border: none;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 100%;
+          }
+          .hero-pill span:not(.pill-dot) {
+            border: 1px solid rgba(13, 242, 95, 0.25);
+            background: rgba(13, 242, 95, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 100px;
+          }
+          .pill-dot {
+            display: none;
+          }
           .hero-sub { margin-left: auto; margin-right: auto; }
         }
       `}</style>

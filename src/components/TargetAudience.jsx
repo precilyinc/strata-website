@@ -90,6 +90,19 @@ export default function TargetAudience() {
           transition: color 0.4s ease;
           font-weight: 700;
         }
+
+        @media (max-width: 768px) {
+          .built-for-row {
+            padding: 3rem 1.5rem;
+          }
+          .built-for-separator {
+            display: none;
+          }
+          .built-for-title {
+            flex-direction: column;
+            gap: 0.5rem;
+          }
+        }
       `}</style>
     </section>
   );
